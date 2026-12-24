@@ -18,5 +18,13 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3"
-  }
+  },
+  "browserslist": [
+    "chrome >= 80",
+    "edge >= 80",
+    "firefox >= 78",
+    "safari >= 14",
+    "ios_saf >= 14",
+    "samsung >= 13"
+  ]
 }

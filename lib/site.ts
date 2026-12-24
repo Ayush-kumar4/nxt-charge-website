@@ -16,8 +16,3 @@ export const nav = [
   { href: "/nxt-cloud", label: "NXT Cloud" },
   { href: "/about", label: "About" },
 ];
-
-export const effects = {
-  /** The mirrored glass behind the pages that wobbles under the mouse. Set to false for plain colours. */
-  glassBackground: true,
-};

@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Kaushan_Script, Mona_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
-import { GlassBackground } from "@/components/GlassBackground";
 import { GuideLauncher } from "@/components/GuideLauncher";
 import { Header } from "@/components/Header";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { contact, socials } from "@/lib/contact";
-import { effects, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 /** One variable family: normal width for text, expanded width for headings and product names. */
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${mona.variable} ${script.variable}`}>
       <body>
-        {effects.glassBackground && <GlassBackground />}
         <a className="skip" href="#main">Skip to content</a>
         <Header />
         <main id="main">{children}</main>

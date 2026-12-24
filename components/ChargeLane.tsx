@@ -23,19 +23,22 @@ export function ChargeLane() {
   const root = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(true);
   const [playing, setPlaying] = useState(true);
+  // Devices set to reduce motion start on a still scene, and the Play button brings it to life.
+  const [asked, setAsked] = useState(false);
 
   useEffect(() => {
     if (!root.current) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
     io.observe(root.current);
     return () => io.disconnect();
   }, []);
 
   return (
-    <section ref={root} className={playing && visible ? "lane" : "lane paused"} aria-label="Vehicles charging at an NXT CHARGE station">
+    <section ref={root} className={`lane${asked ? " go" : ""}${playing && visible ? "" : " paused"}`} aria-label="Vehicles charging at an NXT CHARGE station">
       <div className="wrap lane-head">
         <h2>Drive in, charge, <em className="script">drive out</em></h2>
-        <button className="play" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause vehicle animation" : "Play vehicle animation"}>{playing ? "Pause" : "Play"}</button>
+        <button className="play" onClick={() => { setAsked(true); setPlaying(!playing); }} aria-label={playing ? "Pause vehicle animation" : "Play vehicle animation"}>{playing ? "Pause" : "Play"}</button>
       </div>
       <div className="lane-scene" aria-hidden="true">
         <svg width="0" height="0" style={{ position: "absolute" }}>
