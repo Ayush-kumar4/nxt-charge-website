@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ChargeLane } from "@/components/ChargeLane";
 import { Showroom } from "@/components/Showroom";
 import { Cta, Slashes } from "@/components/parts";
+import { Faq } from "@/components/Faq";
+import { PowerPath } from "@/components/Art";
+import { JsonLd, abs } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { byPower } from "@/lib/products";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -49,6 +56,8 @@ export default function Home() {
         </ol>
       </section>
 
+      <PowerPath />
+
       <section className="split wrap">
         <Image src="/images/about.webp" alt="An NXT CHARGE station with cars and a scooter charging under a lit canopy" width={1240} height={882} />
         <div>
@@ -78,7 +87,9 @@ export default function Home() {
         <Image src="/images/hyphen.webp" alt="NXT HYPHEN hub front with two chargers, a lounge door and a vending machine" width={956} height={446} />
         <Link href="/nxt-hyphen" className="link">See what’s inside</Link>
       </section>
+      <Faq />
       <Cta />
+      <JsonLd data={{ "@type": "WebSite", name: site.name, url: site.url, publisher: { "@id": abs("/#organization") } }} />
     </>
   );
 }

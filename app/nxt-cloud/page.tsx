@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
+import { Icon } from "@/components/Art";
 import { Cta, PageHead } from "@/components/parts";
 
-export const metadata: Metadata = {
-  title: "NXT Cloud charging management platform",
-  description: "NXT Cloud is a web platform to monitor, balance and bill EV chargers across multiple sites. OCPP 1.6.",
-  alternates: { canonical: "/nxt-cloud" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "NXT Cloud, EV charging management software",
+  description: "NXT Cloud is a web platform to monitor, balance and bill EV chargers across many sites, with an app for drivers. Works over OCPP 1.6.",
+  path: "/nxt-cloud",
+  image: "nxt-cloud",
+  imageAlt: "NXT Cloud dashboard"
+});
 
 const caps = [
   ["Multi-site management", "Oversee every connected station, across buildings and locations, in one place."],
@@ -23,7 +27,7 @@ export default function Cloud() {
       <PageHead here="NXT Cloud" title={<span className="model">NXT CLOUD</span>} lead="The web platform for running large numbers of EV chargers, in one building or across many sites." image="/images/cloud.webp" />
       <section className="section wrap">
         <h2>What it <em className="script">does</em></h2>
-        <dl className="features">{caps.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl className="features icons">{caps.map(([k, v]) => <div key={k}><dt><Icon name={k} />{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
       <section className="split wrap devices">
         <div className="device-shot">

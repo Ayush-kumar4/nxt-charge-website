@@ -4,7 +4,8 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { contact, socials } from "@/lib/contact";
-import { site } from "@/lib/site";
+import { JsonLd, abs, menuProducts, pageMeta } from "@/lib/seo";
+import { googleVerification, site } from "@/lib/site";
 import "./globals.css";
 
 /** One variable family: normal width for text, expanded width for headings and product names. */
@@ -14,30 +15,31 @@ const script = Kaushan_Script({ subsets: ["latin"], weight: "400", variable: "--
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "NXT CHARGE | EV chargers, charging hubs and cloud platform", template: "%s | NXT CHARGE" },
-  description: site.description,
-  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
-  twitter: { card: "summary_large_image" },
+  ...pageMeta({ fullTitle: "EV chargers from 3.3 to 480 kW and charging hubs | NXT CHARGE", description: site.description, path: "/" }),
+  alternates: undefined, // each page names its own address
+  applicationName: site.name,
+  formatDetection: { telephone: false },
+  ...(googleVerification && { verification: { google: googleVerification } }),
 };
 export const viewport: Viewport = { themeColor: "#0b0b10" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const org = {
-    "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, description: site.description,
-    ...(contact.email && { email: contact.email }), ...(contact.phone && { telephone: contact.phone }),
+    "@type": "Organization", "@id": abs("/#organization"), name: site.name, url: site.url, logo: abs("/icon-512.png"), description: site.description,
+    ...(contact.email && { email: contact.email }), ...(contact.phone && { telephone: contact.phone }), ...(contact.address && { address: contact.address }),
     ...(socials.length && { sameAs: socials.map(([, href]) => href) }),
   };
   return (
-    <html lang="en" className={`${mona.variable} ${script.variable}`}>
+    <html lang="en-IN" className={`${mona.variable} ${script.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <Header />
+        <Header products={menuProducts} />
         <main id="main">{children}</main>
         <Footer />
         <aside className="floats" aria-label="Quick help">
           <WhatsAppButton />
         </aside>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
+        <JsonLd data={org} />
       </body>
     </html>
   );

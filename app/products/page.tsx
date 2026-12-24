@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { JsonLd, abs, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Cta, PageHead } from "@/components/parts";
 import { ProductBrowser } from "@/components/ProductBrowser";
 import { products } from "@/lib/products";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "EV chargers",
-  description: "Compare NXT CHARGE portable, AC, DC fast and universal EV chargers from 3.3 kW to 480 kW.",
-  alternates: { canonical: "/products" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "AC, DC and universal EV chargers, 3.3 to 480 kW",
+  description: "Compare eight NXT CHARGE EV chargers: portable, wall-mounted AC, DC fast and universal, with Type 2, CCS2, Type 6 and Type 7 connectors.",
+  path: "/products"
+});
 
 export default function Products() {
   return (
@@ -34,6 +35,7 @@ export default function Products() {
         <a className="link" href={site.catalogue} download>Download the full catalogue (PDF, 6 MB)</a>
       </section>
       <Cta />
+      <JsonLd data={{ "@type": "ItemList", name: "NXT CHARGE EV chargers", itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${p.name} ${p.variant}`, url: abs(`/products/${p.slug}`) })) }} />
     </>
   );
 }

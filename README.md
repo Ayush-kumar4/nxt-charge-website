@@ -8,4 +8,5 @@ Next.js site. Every page is prerendered. Product data comes from the NXT CHARGE 
 
 - **Contact details:** `lib/contact.ts` (WhatsApp, email, phone, address, social links). Empty values are hidden across the site.
 - **Products and specs:** `lib/products.ts`
-- **Domain:** set `NEXT_PUBLIC_SITE_URL` in the host's settings once the domain is live.
+- **Domain and Google verification:** `lib/site.ts`. The sitemap, canonical links and previews all use that address.
+- **Search titles and descriptions:** at the top of each file in `app/`. Sharing images are in `public/og`.

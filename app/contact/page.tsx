@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ContactList } from "@/components/ContactList";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageHead } from "@/components/parts";
 import { contactRows } from "@/lib/contact";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Get a quote",
-  description: "Ask NXT CHARGE about EV chargers, charging hubs or NXT Cloud for your site.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Get a quote for EV chargers",
+  description: "Tell NXT CHARGE which vehicles you serve and the power you have, and get a quote for EV chargers, charging hubs or NXT Cloud.",
+  path: "/contact"
+});
 
 export default function Contact() {
   return (

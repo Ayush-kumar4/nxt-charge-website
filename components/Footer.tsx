@@ -2,11 +2,13 @@ import Link from "next/link";
 import { products } from "@/lib/products";
 import { site } from "@/lib/site";
 import { ContactList } from "./ContactList";
+import { Roadside } from "./Art";
 import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="footer">
+      <Roadside />
       <div className="wrap footer-in">
         <div className="footer-brand">
           <Logo onDark />

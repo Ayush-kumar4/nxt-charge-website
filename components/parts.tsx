@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
+import { JsonLd, abs } from "@/lib/seo";
+import { ChargeArt } from "./Art";
 import { HomeIcon } from "./HomeIcon";
 
 /** Diagonal bars from the side panels of the chargers. */
@@ -8,11 +10,13 @@ export const Slashes = () => <span className="slashes" aria-hidden="true"><i /><
 
 /** Path back to the home page, shown at the top of every inner page. */
 export function Crumbs({ here, parent }: { here: string; parent?: { href: string; label: string } }) {
+  const trail = [{ label: "Home", href: "" }, ...(parent ? [parent] : []), { label: here, href: undefined }];
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
       <Link href="/"><HomeIcon />Home</Link>
       {parent && <Link href={parent.href}>{parent.label}</Link>}
       <span aria-current="page">{here}</span>
+      <JsonLd data={{ "@type": "BreadcrumbList", itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.label, ...(t.href !== undefined && { item: abs(t.href) }) })) }} />
     </nav>
   );
 }
@@ -20,7 +24,7 @@ export function Crumbs({ here, parent }: { here: string; parent?: { href: string
 export function PageHead({ title, lead, image, here }: { title: React.ReactNode; lead: string; here: string; image?: string }) {
   return (
     <section className={image ? "pagehead has-img" : "pagehead"} style={image ? { backgroundImage: `url(${image})` } : undefined}>
-      <div className="wrap"><Crumbs here={here} /><h1>{title}</h1><p>{lead}</p></div>
+      <div className="wrap"><Crumbs here={here} /><h1>{title}</h1><p>{lead}</p>{!image && <ChargeArt />}</div>
     </section>
   );
 }
@@ -28,7 +32,7 @@ export function PageHead({ title, lead, image, here }: { title: React.ReactNode;
 export function ProductCard({ p }: { p: Product }) {
   return (
     <Link href={`/products/${p.slug}`} className="card">
-      <span className="card-img"><Image src={p.image} alt="" width={p.size[0]} height={p.size[1]} /></span>
+      <span className="card-img"><Image src={p.image} alt={`${p.name} ${p.variant}`} width={p.size[0]} height={p.size[1]} /></span>
       <span className="card-body">
         <b className="model">{p.name}</b>
         <span>{p.variant}</span>

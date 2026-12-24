@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Cta, PageHead } from "@/components/parts";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMeta({
+  title: "About our EV charging hardware, software and hubs",
   description: "NXT CHARGE delivers EV charging hardware, software and infrastructure for businesses that sell charging or run their own stations.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+  image: "about",
+  imageAlt: "An NXT CHARGE station"
+});
 
 const offer = [
   { href: "/products", img: "/images/cover.webp", w: 1160, h: 840, title: "Hardware", text: "AC and DC chargers from 3.3 kW to 480 kW, for two-, three- and four-wheelers." },

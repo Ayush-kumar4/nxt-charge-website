@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Cta, PageHead } from "@/components/parts";
 
-export const metadata: Metadata = {
-  title: "NXT HYPHEN EV charging hub",
-  description: "A ready-to-deploy EV charging hub with two configurable chargers, an air-conditioned lounge, vending and restrooms.",
-  alternates: { canonical: "/nxt-hyphen" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "NXT HYPHEN, ready-to-deploy EV charging hub",
+  description: "A complete EV charging station with two configurable chargers, an air-conditioned lounge, vending machine and restrooms on about 6.1 by 3 metres.",
+  path: "/nxt-hyphen",
+  image: "nxt-hyphen",
+  imageAlt: "NXT HYPHEN charging hub"
+});
 
 const groups: [string, [string, string][]][] = [
   ["Charging", [["DC fast charger", "Configurable up to 240 kW DC"], ["AC charger", "Configurable for any AC charger"], ["Energy management", "Load balancing and monitoring"]]],
