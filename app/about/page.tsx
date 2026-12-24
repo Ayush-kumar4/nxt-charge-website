@@ -20,7 +20,7 @@ export default function About() {
     <>
       <PageHead here="About" title={<>About <em className="script">us</em></>} lead="Complete EV charging for businesses that sell stations or run their own." image="/images/about.webp" />
       <section className="split wrap">
-        <Image src="/images/guide.webp" alt="NXT Guide, the NXT CHARGE AI avatar" width={1024} height={1536} className="portrait" />
+        <Image src="/images/guide.webp" alt="Woman in a black blazer beside an NXT CHARGE charger" width={1024} height={1536} className="portrait" />
         <div>
           <h2>One supplier for the <em className="script">whole</em> charging stop</h2>
           <p>NXT CHARGE delivers portable and AC chargers, high-power DC fast chargers, fully equipped charging hubs and the cloud platform that manages them. They’re built for electric two-wheelers, three-wheelers, four-wheelers and emerging e-mobility platforms.</p>

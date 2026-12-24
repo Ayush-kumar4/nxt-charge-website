@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Finder } from "@/components/Finder";
 import { ChargeLane } from "@/components/ChargeLane";
 import { Showroom } from "@/components/Showroom";
 import { Cta, Slashes } from "@/components/parts";
@@ -9,7 +8,7 @@ import { byPower } from "@/lib/products";
 export default function Home() {
   return (
     <>
-      <section className="hero" id="guide-hero">
+      <section className="hero">
         <div className="wrap hero-in">
           <div className="hero-copy">
             <h1>EV <em className="script">charging</em> from 3.3 to 480&nbsp;kW</h1>
@@ -20,11 +19,10 @@ export default function Home() {
             </div>
             <Slashes />
           </div>
-          <div className="guide">
-            <div className="guide-frame">
-              <Image src="/images/guide.webp" alt="NXT Guide, the NXT CHARGE AI avatar, beside a charger" width={1024} height={1536} priority sizes="(max-width: 900px) 100vw, 520px" />
+          <div className="hero-photo">
+            <div className="photo-frame">
+              <Image src="/images/guide.webp" alt="Woman in a black blazer beside an NXT CHARGE charger" width={1024} height={1536} priority sizes="(max-width: 900px) 100vw, 520px" />
             </div>
-            <Finder />
           </div>
         </div>
       </section>

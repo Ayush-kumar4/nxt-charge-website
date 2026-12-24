@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Kaushan_Script, Mona_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
-import { GuideLauncher } from "@/components/GuideLauncher";
 import { Header } from "@/components/Header";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { contact, socials } from "@/lib/contact";
@@ -36,7 +35,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <aside className="floats" aria-label="Quick help">
-          <GuideLauncher />
           <WhatsAppButton />
         </aside>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
