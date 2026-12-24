@@ -37,7 +37,7 @@ export function GuideLauncher() {
           <Finder onNavigate={() => setOpen(false)} />
         </div>
       )}
-      <button ref={button} className="launcher-btn" aria-expanded={open} aria-controls="guide-panel" onClick={() => setOpen(!open)}>
+      <button ref={button} className={open ? "launcher-btn open" : "launcher-btn"} aria-label={open ? "Close NXT Guide" : "Find my charger"} aria-expanded={open} aria-controls="guide-panel" onClick={() => setOpen(!open)}>
         <Image src="/images/guide-face.webp" alt="" width={56} height={56} />
         <span>{open ? "Close" : "Find my charger"}</span>
       </button>

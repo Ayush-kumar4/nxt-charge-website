@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 export default function Products() {
   return (
     <>
-      <PageHead title="Chargers" lead="Eight models for two-wheelers, three-wheelers and cars, from portable units to 480 kW." />
+      <PageHead here="Chargers" title={<>Meet the <em className="script">chargers</em></>} lead="Eight models for two-wheelers, three-wheelers and cars, from portable units to 480 kW." />
       <section className="section wrap"><ProductBrowser /></section>
       <section className="section wrap tight">
-        <h2>Compare the range</h2>
+        <h2>Compare <em className="script">the range</em></h2>
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Charger comparison table">
           <table>
             <thead><tr><th>Model</th><th>Category</th><th>Max output</th><th>Connector</th><th>Input</th><th>IP</th></tr></thead>

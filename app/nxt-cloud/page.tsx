@@ -20,9 +20,9 @@ const caps = [
 export default function Cloud() {
   return (
     <>
-      <PageHead title={<span className="mich">NXT CLOUD</span>} lead="The web platform for running large numbers of EV chargers, in one building or across many sites." image="/images/cloud.webp" />
+      <PageHead here="NXT Cloud" title={<span className="model">NXT CLOUD</span>} lead="The web platform for running large numbers of EV chargers, in one building or across many sites." image="/images/cloud.webp" />
       <section className="section wrap">
-        <h2>What it does</h2>
+        <h2>What it <em className="script">does</em></h2>
         <dl className="features">{caps.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
       <section className="split wrap devices">
@@ -31,11 +31,11 @@ export default function Cloud() {
           <Image src="/images/software-phone.webp" alt="NXT CHARGE driver app sign-in screen" width={190} height={396} />
         </div>
         <div>
-          <h2>One view for operators, one app for drivers</h2>
+          <h2>One view for operators, <em className="script">one app</em> for drivers</h2>
           <p>Facility managers get a dashboard for stations, chargers and users. Drivers get a mobile app to track a session, see their energy use and pay.</p>
         </div>
       </section>
-      <Cta title="Plan your charging network" text="Tell us how many sites and chargers you want to manage." />
+      <Cta title={<>Plan your <em className="script">charging network</em></>} text="Tell us how many sites and chargers you want to manage." />
     </>
   );
 }

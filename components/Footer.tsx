@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { products } from "@/lib/products";
-import { contact, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import { ContactList } from "./ContactList";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -10,9 +11,7 @@ export function Footer() {
         <div className="footer-brand">
           <Logo onDark />
           <p>EV charging hardware, software and infrastructure.</p>
-          {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
-          {contact.phone && <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>}
-          {contact.address && <address>{contact.address}</address>}
+          <ContactList />
         </div>
         <nav aria-label="Products">
           <h2>Products</h2>

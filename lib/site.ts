@@ -9,17 +9,15 @@ export const site = {
   catalogue: "/NXT-CHARGE-Product-Catalogue.pdf",
 };
 
-/**
- * Public contact details. Anything left empty is hidden across the site.
- * whatsapp: digits only with country code, for example "919876543210".
- */
-export const contact = { email: "", phone: "", whatsapp: "", address: "" };
-
-export const hasContact = Boolean(contact.email || contact.whatsapp);
-
 export const nav = [
+  { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
   { href: "/nxt-hyphen", label: "Charging hubs" },
   { href: "/nxt-cloud", label: "NXT Cloud" },
   { href: "/about", label: "About" },
 ];
+
+export const effects = {
+  /** The mirrored glass behind the pages that wobbles under the mouse. Set to false for plain colours. */
+  glassBackground: true,
+};

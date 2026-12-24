@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProductCard } from "@/components/parts";
+import { Crumbs, ProductCard } from "@/components/parts";
 import { productBySlug, products } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -31,8 +31,8 @@ export default async function ProductPage({ params }: Props) {
         <div className="wrap product-in">
           <div className="product-img"><Image src={p.image} alt={`${p.name} ${p.variant}`} width={p.size[0]} height={p.size[1]} priority /></div>
           <div>
-            <Link href="/products" className="crumb">All chargers</Link>
-            <h1><span className="mich">{p.name}</span><small>{p.variant}</small></h1>
+            <Crumbs here={p.name} parent={{ href: "/products", label: "Chargers" }} />
+            <h1><span className="model">{p.name}</span><small>{p.variant}</small></h1>
             <p>{p.summary}</p>
             <dl className="highlights">{p.highlights.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="btns">

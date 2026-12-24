@@ -18,18 +18,18 @@ const offer = [
 export default function About() {
   return (
     <>
-      <PageHead title="About us" lead="Complete EV charging for businesses that sell stations or run their own." image="/images/about.webp" />
+      <PageHead here="About" title={<>About <em className="script">us</em></>} lead="Complete EV charging for businesses that sell stations or run their own." image="/images/about.webp" />
       <section className="split wrap">
         <Image src="/images/guide.webp" alt="NXT Guide, the NXT CHARGE AI avatar" width={1024} height={1536} className="portrait" />
         <div>
-          <h2>One supplier for the whole charging stop</h2>
+          <h2>One supplier for the <em className="script">whole</em> charging stop</h2>
           <p>NXT CHARGE delivers portable and AC chargers, high-power DC fast chargers, fully equipped charging hubs and the cloud platform that manages them. They’re built for electric two-wheelers, three-wheelers, four-wheelers and emerging e-mobility platforms.</p>
           <p>Every product is designed around three things: reliability, convenience for drivers and room to scale. That holds for a single charger outside a shop and for a network across many sites.</p>
           <p>Join us in powering the move to cleaner, more connected mobility.</p>
         </div>
       </section>
       <section className="section wrap tight">
-        <h2>What we offer</h2>
+        <h2>What we <em className="script">offer</em></h2>
         <div className="grid three">
           {offer.map((o) => (
             <Link key={o.title} href={o.href} className="card offer">

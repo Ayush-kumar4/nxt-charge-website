@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
+import { contact, hasContact, whatsappUrl } from "@/lib/contact";
 import { productBySlug, products } from "@/lib/products";
-import { contact, hasContact } from "@/lib/site";
+
 
 const label = (slug: string) => {
   if (slug === "nxt-hyphen") return "NXT HYPHEN EV Charging Hub";
@@ -30,7 +31,7 @@ export function EnquiryForm() {
     ].filter((l, i) => l || i === 1 || i === 3).join("\n");
 
     if (via === "whatsapp") {
-      window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
+      window.open(whatsappUrl(body), "_blank", "noopener");
       setNote("WhatsApp should now be open with your message ready to send.");
     } else if (via === "email") {
       location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Enquiry: ${label(product)}`)}&body=${encodeURIComponent(body)}`;

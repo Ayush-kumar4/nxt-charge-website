@@ -17,11 +17,11 @@ const groups: [string, [string, string][]][] = [
 export default function Hyphen() {
   return (
     <>
-      <PageHead title={<span className="mich">NXT HYPHEN</span>} lead="A complete EV charging hub: two chargers outside, a comfortable place to wait inside." />
+      <PageHead here="Charging hubs" title={<span className="model">NXT HYPHEN</span>} lead="A complete EV charging hub: two chargers outside, a comfortable place to wait inside." />
       <section className="hubshot"><div className="wrap"><Image src="/images/hyphen.webp" alt="NXT HYPHEN hub front, with chargers on both sides, a lit lounge entrance and a vending machine" width={956} height={446} priority /></div></section>
       <section className="split wrap">
         <div>
-          <h2>Easy to find, easy to stay</h2>
+          <h2>Easy to find, <em className="script">easy to stay</em></h2>
           <p>Each hub carries illuminated branding and its own station name, so drivers can spot it from the road. Two bays, one on each side of the entrance, take any AC or DC charger you choose.</p>
         </div>
         <figure>
@@ -30,12 +30,12 @@ export default function Hyphen() {
         </figure>
       </section>
       <section className="section wrap tight">
-        <h2>What’s included</h2>
+        <h2>What’s <em className="script">included</em></h2>
         <div className="specs">
           {groups.map(([t, rows]) => <div key={t}><h3>{t}</h3><dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>)}
         </div>
       </section>
-      <Cta title="Have a location in mind?" text="Tell us where it is and which vehicles stop there." />
+      <Cta title={<>Have a <em className="script">location</em> in mind?</>} text="Tell us where it is and which vehicles stop there." />
     </>
   );
 }

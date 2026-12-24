@@ -50,7 +50,7 @@ export function Finder({ onNavigate }: { onNavigate?: () => void }) {
           <Link className="finder-pick" href={pick.href} onClick={onNavigate}>
             <Image src={pick.image} alt="" width={84} height={84} />
             <span>
-              <b className="mich">{pick.name}</b>
+              <b className="model">{pick.name}</b>
               <small>{pick.variant}</small>
               <span className="finder-why">{pick.why}</span>
             </span>
