@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { LiveType } from "@/components/LiveType";
 import { Cta, PageHead } from "@/components/parts";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ const caps = [
 export default function Cloud() {
   return (
     <>
-      <PageHead here="NXT Cloud" title={<span className="model">NXT CLOUD</span>} lead="The web platform for running large numbers of EV chargers, in one building or across many sites." image="/images/cloud.webp" />
+      <PageHead here="NXT Cloud" title={<LiveType words={["NXT", "CLOUD"]} from={0.15} to={1} />} lead="The web platform for running large numbers of EV chargers, in one building or across many sites." image="/images/cloud.webp" />
       <section className="section wrap">
         <h2>What it <em className="script">does</em></h2>
         <dl className="features">{caps.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

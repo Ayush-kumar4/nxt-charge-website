@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { LiveType } from "@/components/LiveType";
 import { Cta, PageHead } from "@/components/parts";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ const groups: [string, [string, string][]][] = [
 export default function Hyphen() {
   return (
     <>
-      <PageHead here="Charging hubs" title={<span className="model">NXT HYPHEN</span>} lead="A complete EV charging hub: two chargers outside, a comfortable place to wait inside." />
+      <PageHead here="Charging hubs" title={<LiveType words={["NXT", "HYPHEN"]} from={0.15} to={1} />} lead="A complete EV charging hub: two chargers outside, a comfortable place to wait inside." />
       <section className="hubshot"><div className="wrap"><Image src="/images/hyphen.webp" alt="NXT HYPHEN hub front, with chargers on both sides, a lit lounge entrance and a vending machine" width={956} height={446} priority /></div></section>
       <section className="split wrap">
         <div>

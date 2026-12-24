@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
+import { power } from "@/lib/power";
 import { HomeIcon } from "./HomeIcon";
-
-/** Diagonal bars from the side panels of the chargers. */
-export const Slashes = () => <span className="slashes" aria-hidden="true"><i /><i /><i /><i /></span>;
 
 /** Path back to the home page, shown at the top of every inner page. */
 export function Crumbs({ here, parent }: { here: string; parent?: { href: string; label: string } }) {
@@ -30,7 +28,7 @@ export function ProductCard({ p }: { p: Product }) {
     <Link href={`/products/${p.slug}`} className="card">
       <span className="card-img"><Image src={p.image} alt="" width={p.size[0]} height={p.size[1]} /></span>
       <span className="card-body">
-        <b className="model">{p.name}</b>
+        <b className="power" style={power(p.kw)}>{p.name}</b>
         <span>{p.variant}</span>
         <span className="card-meta"><strong>{p.kw} kW</strong><span>{p.connector}</span></span>
       </span>
@@ -43,7 +41,7 @@ export function Cta({ title = <>Tell us about <em className="script">your site</
     <section className="cta">
       <div className="wrap cta-in">
         <div><h2>{title}</h2><p>{text}</p></div>
-        <Link href="/contact" className="btn btn-dark">Get a quote</Link>
+        <Link href="/contact" className="btn btn-lime">Get a quote</Link>
       </div>
     </section>
   );

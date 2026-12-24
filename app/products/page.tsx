@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta, PageHead } from "@/components/parts";
 import { ProductBrowser } from "@/components/ProductBrowser";
+import { power } from "@/lib/power";
 import { products } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -24,7 +25,7 @@ export default function Products() {
             <tbody>
               {products.map((p) => (
                 <tr key={p.slug}>
-                  <th scope="row"><Link href={`/products/${p.slug}`}>{p.name}</Link><small>{p.variant}</small></th>
+                  <th scope="row"><Link href={`/products/${p.slug}`}><span className="power" style={power(p.kw)}>{p.name}</span></Link><small>{p.variant}</small></th>
                   <td>{p.category}</td><td>{p.kw} kW</td><td>{p.connector}</td><td>{p.input}</td><td>{p.ip}</td>
                 </tr>
               ))}
