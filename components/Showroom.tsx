@@ -20,9 +20,9 @@ function place(i: number, pos: number): React.CSSProperties {
   const opacity = Math.max(0, Math.min(1, (cos + 0.15) * 1.2));
   return {
     transform: `translate3d(calc(var(--r) * ${Math.sin(a).toFixed(4)}), 0, calc(var(--r) * ${(cos - 1).toFixed(4)})) rotateY(${(d * STEP * 0.7).toFixed(2)}deg)`,
-    opacity: opacity.toFixed(3),
+    opacity: Math.max(0.004, opacity).toFixed(3), // never quite 0, so the photo stays ready on the graphics chip
     zIndex: Math.round(cos * 100) + 100,
-    visibility: opacity > 0 ? "visible" : "hidden",
+    pointerEvents: opacity > 0 ? "auto" : "none",
   };
 }
 
@@ -33,7 +33,7 @@ export function Showroom() {
   const stage = useRef<HTMLDivElement>(null);
   const floor = useRef<HTMLDivElement>(null);
   const nodes = useRef<(HTMLDivElement | null)[]>([]);
-  const m = useRef({ pos: START, target: START, raf: 0, last: 0, reduce: false, hover: false, seen: false });
+  const m = useRef({ pos: START, target: START, v: 0, raf: 0, last: 0, reduce: false, hover: false, seen: false });
   const drag = useRef({ on: false, moved: false, x: 0, start: 0, lastX: 0, lastT: 0, v: 0 });
 
   const paint = useCallback(() => {
@@ -48,8 +48,11 @@ export function Showroom() {
     const tick = (t: number) => {
       const dt = Math.min(48, t - s.last);
       s.last = t;
-      const gap = s.target - s.pos;
-      s.pos = s.reduce || Math.abs(gap) < 0.001 ? s.target : s.pos + gap * (1 - Math.exp(-dt / (drag.current.on ? 40 : 170)));
+      // A critically damped spring: the turntable gathers speed and settles like something with weight.
+      const w = drag.current.on ? 0.032 : 0.0075, x = s.pos - s.target, e = Math.exp(-w * dt), j = s.v + w * x;
+      s.pos = s.target + (x + j * dt) * e;
+      s.v = (s.v - w * j * dt) * e;
+      if (s.reduce || (Math.abs(s.pos - s.target) < 0.0008 && Math.abs(s.v) < 0.00001)) { s.pos = s.target; s.v = 0; }
       paint();
       s.raf = s.pos === s.target ? 0 : requestAnimationFrame(tick);
     };
@@ -71,9 +74,17 @@ export function Showroom() {
     const sync = () => { s.reduce = mq.matches; if (mq.matches) setPlaying(false); };
     sync();
     mq.addEventListener("change", sync);
-    const io = new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; }, { threshold: 0.4 });
-    if (stage.current) io.observe(stage.current);
-    return () => { mq.removeEventListener("change", sync); io.disconnect(); cancelAnimationFrame(s.raf); s.raf = 0; };
+    const el = stage.current!;
+    const io = new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; el.classList.toggle("rest", !e.isIntersecting); }, { threshold: 0.3 });
+    io.observe(el);
+    // Unpack every photo before the first turn, so none of them causes a stutter as it comes round.
+    const ready = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      ready.disconnect();
+      el.querySelectorAll<HTMLImageElement>("img.front").forEach((img) => { img.loading = "eager"; img.decode().catch(() => {}); });
+    }, { rootMargin: "600px" });
+    ready.observe(el);
+    return () => { mq.removeEventListener("change", sync); io.disconnect(); ready.disconnect(); cancelAnimationFrame(s.raf); s.raf = 0; };
   }, []);
 
   useEffect(() => {
@@ -146,12 +157,14 @@ export function Showroom() {
           <div className="floor"><div ref={floor}><i /></div></div>
           {items.map((it, i) => (
             <div key={it.slug} ref={(n) => { nodes.current[i] = n; }} className={i === active ? "unit on" : "unit"} style={place(i, START)} onClick={() => click(i)}>
+              <span className="shade" />
               <div className="unit-body">
-                {/* Dark copies behind the front charger give the photo a solid edge as it turns. */}
-                {i === active && [1, 2, 3, 4, 5].map((k) => (
-                  <Image key={k} className="edge" src={it.image} alt="" width={it.size[0]} height={it.size[1]} draggable={false} style={{ transform: `translateZ(${k * -4}px)` }} />
+                {/* Dark copies behind the photo give it a solid edge as it turns. */}
+                {[1, 2, 3].map((k) => (
+                  <Image key={k} className="edge" src={it.image} alt="" width={it.size[0]} height={it.size[1]} draggable={false} style={{ transform: `translateZ(calc(var(--deep) * -${k}))` }} />
                 ))}
-                <Image src={it.image} alt="" width={it.size[0]} height={it.size[1]} draggable={false} />
+                <Image className="front" src={it.image} alt="" width={it.size[0]} height={it.size[1]} draggable={false} />
+                {i === active && <span className="shine" style={{ maskImage: `url(${it.image})`, WebkitMaskImage: `url(${it.image})` }}><i /></span>}
               </div>
             </div>
           ))}
