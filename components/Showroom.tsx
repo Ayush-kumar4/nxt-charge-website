@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { byPower as items } from "@/lib/products";
-import { PlayButton } from "./PlayButton";
 
 const N = items.length;
 const STEP = 360 / N;
+const REST = 4000; // how long each charger stays in front, in milliseconds
 const START = items.findIndex((p) => p.slug === "nxt-x");
 const mod = (n: number) => ((n % N) + N) % N;
 /** Shortest signed distance around the ring. */
@@ -30,11 +30,12 @@ function place(i: number, pos: number): React.CSSProperties {
 export function Showroom() {
   const router = useRouter();
   const [active, setActive] = useState(START);
-  const [playing, setPlaying] = useState(true);
+  const [chosen, setChosen] = useState(false); // the visitor picked this charger, so screen readers announce it
+  const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const floor = useRef<HTMLDivElement>(null);
   const nodes = useRef<(HTMLDivElement | null)[]>([]);
-  const m = useRef({ pos: START, target: START, v: 0, raf: 0, last: 0, reduce: false, hover: false, seen: false });
+  const m = useRef({ pos: START, target: START, v: 0, raf: 0, last: 0, hover: false, seen: false, next: 0 });
   const drag = useRef({ on: false, moved: false, x: 0, start: 0, lastX: 0, lastT: 0, v: 0 });
 
   const paint = useCallback(() => {
@@ -53,7 +54,7 @@ export function Showroom() {
       const w = drag.current.on ? 0.032 : 0.0075, x = s.pos - s.target, e = Math.exp(-w * dt), j = s.v + w * x;
       s.pos = s.target + (x + j * dt) * e;
       s.v = (s.v - w * j * dt) * e;
-      if (s.reduce || (Math.abs(s.pos - s.target) < 0.0008 && Math.abs(s.v) < 0.00001)) { s.pos = s.target; s.v = 0; }
+      if (Math.abs(s.pos - s.target) < 0.0008 && Math.abs(s.v) < 0.00001) { s.pos = s.target; s.v = 0; }
       paint();
       s.raf = s.pos === s.target ? 0 : requestAnimationFrame(tick);
     };
@@ -67,17 +68,14 @@ export function Showroom() {
   }, [run]);
 
   const step = useCallback((by: number) => aim(Math.round(m.current.target) + by), [aim]);
-  const choose = (by: number) => { setPlaying(false); step(by); };
+  /** The visitor changes the charger. It gets its full time in front, then the turntable carries on. */
+  const choose = (by: number) => { setChosen(true); m.current.next = performance.now() + REST; step(by); };
 
   useEffect(() => {
     const s = m.current;
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => { s.reduce = mq.matches; if (mq.matches) setPlaying(false); };
-    sync();
-    mq.addEventListener("change", sync);
     const el = stage.current!;
-    const io = new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; el.classList.toggle("rest", !e.isIntersecting); }, { threshold: 0.3 });
-    io.observe(el);
+    const io = new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; el.classList.toggle("rest", !e.isIntersecting); });
+    io.observe(root.current!);
     // Unpack every photo before the first turn, so none of them causes a stutter as it comes round.
     const ready = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
@@ -85,17 +83,21 @@ export function Showroom() {
       el.querySelectorAll<HTMLImageElement>("img.front").forEach((img) => { img.loading = "eager"; img.decode().catch(() => {}); });
     }, { rootMargin: "600px" });
     ready.observe(el);
-    return () => { mq.removeEventListener("change", sync); io.disconnect(); ready.disconnect(); cancelAnimationFrame(s.raf); s.raf = 0; };
+    return () => { io.disconnect(); ready.disconnect(); cancelAnimationFrame(s.raf); s.raf = 0; };
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    // Always turning. It waits while the mouse, a finger or keyboard focus is on it, then carries on.
+    const s = m.current;
+    s.next = performance.now() + REST;
     const id = setInterval(() => {
-      const s = m.current;
-      if (s.seen && !s.hover && !drag.current.on && !document.hidden) step(1);
-    }, 4000);
+      const now = performance.now();
+      const busy = !s.seen || s.hover || drag.current.on || document.hidden || root.current?.querySelector(":focus-visible");
+      if (busy) s.next = Math.max(s.next, now + 1500);
+      else if (now >= s.next) { s.next = now + REST; setChosen(false); step(1); }
+    }, 200);
     return () => clearInterval(id);
-  }, [playing, step]);
+  }, [step]);
 
   const down = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
@@ -103,13 +105,9 @@ export function Showroom() {
   };
   const move = (e: React.PointerEvent) => {
     const el = stage.current!, r = el.getBoundingClientRect(), g = drag.current;
-    if (e.pointerType === "mouse" && !m.current.reduce) {
-      el.style.setProperty("--ty", `${(((e.clientX - r.left) / r.width - 0.5) * 26).toFixed(1)}deg`);
-      el.style.setProperty("--tx", `${(((e.clientY - r.top) / r.height - 0.5) * -10).toFixed(1)}deg`);
-    }
     if (!g.on) return;
     const dx = e.clientX - g.x;
-    if (!g.moved && Math.abs(dx) > 6) { g.moved = true; setPlaying(false); el.setPointerCapture(e.pointerId); }
+    if (!g.moved && Math.abs(dx) > 6) { g.moved = true; setChosen(true); el.setPointerCapture(e.pointerId); }
     if (!g.moved) return;
     const unit = Math.min(260, r.width * 0.55);
     const dt = Math.max(1, e.timeStamp - g.lastT);
@@ -122,6 +120,7 @@ export function Showroom() {
     const g = drag.current;
     if (!g.on) return;
     g.on = false;
+    m.current.next = performance.now() + REST;
     if (!g.moved) return;
     const from = Math.round(g.start);
     const v = e.timeStamp - g.lastT > 90 ? 0 : g.v;
@@ -130,10 +129,9 @@ export function Showroom() {
     if (to === from && Math.abs(m.current.target - g.start) > 0.12) to = from + Math.sign(m.current.target - g.start);
     aim(to);
   };
-  const leave = () => {
-    m.current.hover = false;
-    stage.current?.style.setProperty("--ty", "0deg");
-    stage.current?.style.setProperty("--tx", "0deg");
+  const hold = {
+    onPointerEnter: (e: React.PointerEvent) => { m.current.hover = e.pointerType === "mouse"; },
+    onPointerLeave: () => { m.current.hover = false; },
   };
   const click = (i: number) => {
     if (drag.current.moved) return;
@@ -144,18 +142,15 @@ export function Showroom() {
   const p = items[active];
   return (
     <section
-      className="showroom" aria-roledescription="carousel" aria-label="NXT CHARGE chargers"
+      ref={root} className="showroom" aria-roledescription="carousel" aria-label="NXT CHARGE chargers"
       onKeyDown={(e) => { if (e.key === "ArrowRight") choose(1); if (e.key === "ArrowLeft") choose(-1); }}
     >
       <div className="wrap showroom-in">
         <h2>Swipe through <em className="script">the range</em></h2>
 
-        <div className="on-scene">
-        <PlayButton playing={playing} what="charger" onClick={() => setPlaying(!playing)} />
         <div
           ref={stage} className="stage" aria-hidden="true"
-          onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-          onPointerEnter={(e) => { m.current.hover = e.pointerType === "mouse"; }} onPointerLeave={leave}
+          onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} {...hold}
         >
           <div className="floor"><div ref={floor}><i /></div></div>
           {items.map((it, i) => (
@@ -173,10 +168,8 @@ export function Showroom() {
           ))}
         </div>
 
-        </div>
-
-        <div className="show-info">
-          <div className="show-text" key={p.slug} aria-live={playing ? "off" : "polite"}>
+        <div className="show-info" {...hold}>
+          <div className="show-text" key={p.slug} aria-live={chosen ? "polite" : "off"}>
             <h3><span className="model">{p.name}</span><small>{p.variant}</small></h3>
             <p>{p.summary}</p>
           </div>
@@ -187,7 +180,7 @@ export function Showroom() {
           <Link href={`/products/${p.slug}`} className="btn btn-lime">View this charger</Link>
         </div>
 
-        <div className="show-nav">
+        <div className="show-nav" {...hold}>
           <button className="arrow" onClick={() => choose(-1)} aria-label="Previous charger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
           <div className="ticks">
             {items.map((it, i) => (

@@ -102,15 +102,13 @@ h1 .script { display: inline-block; padding-right: .06em; animation: write 1s .2
 .showroom { background: radial-gradient(60% 55% at 50% 42%, #24143f, #0b0b1000 75%), var(--ink); color: #fff; padding-block: clamp(40px, 6vw, 72px) clamp(48px, 6vw, 80px); overflow: hidden; }
 .showroom-in { display: grid; gap: 20px; }
 .showroom h2 { text-align: center; }
-.stage { --r: clamp(150px, 36vw, 520px); --h: clamp(270px, 40vw, 430px); --base: calc(16px + var(--r) * .2); --tx: 0deg; --ty: 0deg; --w: min(68vw, 370px); --deep: 5px; --sway: 9deg; position: relative; height: calc(var(--h) + var(--base) + 20px); perspective: 1300px; perspective-origin: 50% 34%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage { --r: clamp(150px, 36vw, 520px); --h: clamp(270px, 40vw, 430px); --base: calc(16px + var(--r) * .2); --w: min(68vw, 370px); --deep: 5px; --sway: 9deg; position: relative; height: calc(var(--h) + var(--base) + 20px); perspective: 1300px; perspective-origin: 50% 34%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .stage:active { cursor: grabbing; }
 .unit { position: absolute; left: 50%; bottom: var(--base); width: 0; height: var(--h); transform-style: preserve-3d; will-change: transform, opacity; }
 .unit-body { position: absolute; bottom: 0; left: 0; height: 100%; width: var(--w); margin-left: calc(var(--w) / -2); transform-style: preserve-3d; }
 .unit-body img { position: absolute; inset: auto 0 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; -webkit-user-drag: none; }
 .unit-body .edge { filter: brightness(.22); }
-.unit.on .unit-body { transform: rotateX(var(--tx)) rotateY(var(--ty)); transition: transform .25s ease-out; }
 .unit.on .unit-body { animation: sway 6s ease-in-out infinite; }
-.stage:hover .unit.on .unit-body { animation: none; }
 @keyframes sway { 0%, 100% { transform: rotateY(calc(var(--sway) * -1)); } 50% { transform: rotateY(var(--sway)); } }
 .unit-body .front { -webkit-box-reflect: below -2px linear-gradient(#0000 78%, #ffffff38); }
 .shade { position: absolute; left: calc(var(--w) * -.42); bottom: -12px; width: calc(var(--w) * .84); height: 26px; background: radial-gradient(closest-side, #000000d9, #0000008c 45%, #0000); transform: translateZ(-14px); }
@@ -118,6 +116,7 @@ h1 .script { display: inline-block; padding-right: .06em; animation: write 1s .2
 .shine i { position: absolute; inset: -10% 30%; background: linear-gradient(90deg, #fff0, #ffffff3d 45%, #ffffff5c 50%, #ffffff3d 55%, #fff0); transform: translateX(-260%) skewX(-16deg); animation: shine 6s .5s ease-in-out infinite; }
 @keyframes shine { 0% { transform: translateX(-260%) skewX(-16deg); } 45%, 100% { transform: translateX(260%) skewX(-16deg); } }
 .stage.rest :is(.unit-body, .floor i, .shine i) { animation-play-state: paused; }
+@media (hover: hover) { .stage:hover :is(.unit-body, .floor i, .shine i) { animation-play-state: paused; } }
 .floor { position: absolute; left: 50%; bottom: var(--base); width: calc(var(--r) * 2.1); height: calc(var(--r) * 2.1); margin-left: calc(var(--r) * -1.05); margin-bottom: calc(var(--r) * -1.05); transform: translateZ(calc(var(--r) * -.62)) rotateX(82deg); }
 .floor > div { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #9d6bff99; background: radial-gradient(#6104fa66, #6104fa14 68%); }
 .floor > div::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: repeating-conic-gradient(#ffffff8c 0 3deg, #0000 3deg 9deg); mask: radial-gradient(closest-side, #0000 91%, #000 91.5%); -webkit-mask: radial-gradient(closest-side, #0000 91%, #000 91.5%); }
@@ -136,10 +135,7 @@ h1 .script { display: inline-block; padding-right: .06em; animation: write 1s .2
 .arrow svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; }
 .ticks { display: flex; } .ticks button { display: grid; place-items: center; width: 36px; height: 48px; padding: 0; }
 .ticks i { width: 22px; height: 10px; background: #ffffff4d; transform: skewX(-40deg); transition: background .2s; } .ticks button:hover i { background: #fff; } .ticks [aria-current] i { background: var(--lime); }
-.on-scene { position: relative; min-width: 0; }
-.play { position: absolute; top: 0; left: 0; z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid #ffffff47; border-radius: 50%; background: #0b0b10b3; color: #fff; transition: border-color .15s, color .15s; }
-.play:hover { border-color: var(--lime); color: var(--lime); } .play svg { width: 20px; fill: currentColor; }
-.lane .play { top: 28px; left: max(18px, 50vw - 620px); } .lane :focus-visible { outline-color: var(--lime); }
+.lane :focus-visible { outline-color: var(--lime); }
 .showroom :focus-visible { outline-color: var(--lime); }
 
 /* charging lane */
@@ -154,26 +150,26 @@ h1 .script { display: inline-block; padding-right: .06em; animation: write 1s .2
 .lane-charger { position: absolute; right: 0; bottom: 22%; height: 62%; width: auto; }
 .road { position: absolute; inset: auto 0 0; height: 24%; background: #14141b; border-top: 3px solid #3a3a48; }
 .road::after { content: ""; position: absolute; inset: auto 0 16%; height: 4px; background: repeating-linear-gradient(90deg, #ffffff80 0 46px, #0000 46px 92px); }
-.car { position: absolute; left: 0; bottom: 8%; width: calc(var(--car) * 1.31875); height: calc(var(--car) * .75); animation: drive 28s var(--d) infinite both; }
-.nod { position: absolute; left: 0; bottom: 0; width: var(--car); transform-origin: 80% 100%; animation: nod 28s var(--d) infinite both; }
+.car { position: absolute; left: 0; bottom: 8%; width: calc(var(--car) * 1.31875); height: calc(var(--car) * .75); animation: drive 36s var(--d) infinite both; }
+.nod { position: absolute; left: 0; bottom: 0; width: var(--car); transform-origin: 80% 100%; animation: nod 36s var(--d) infinite both; }
 .vehicle { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 5px 4px #0009); }
 .vehicle .paint { fill: var(--paint); }
-.spin { animation: spin 28s var(--d) infinite both; }
+.spin { animation: spin 36s var(--d) infinite both; }
 .cable { position: absolute; inset: 0; width: 100%; overflow: visible; }
-.cable path { fill: none; stroke: var(--lime); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; filter: drop-shadow(0 0 5px var(--lime)); animation: plug 28s var(--d) infinite both; }
-.cable circle { fill: var(--lime); animation: show 28s var(--d) infinite both; }
-.meter { position: absolute; left: 34%; bottom: 60%; display: flex; align-items: center; gap: 8px; padding: 5px 11px 5px 7px; background: #0b0b10; border: 1.5px solid var(--lime); border-radius: 6px; font-size: .9375rem; line-height: 1.3; animation: show 28s var(--d) infinite both; }
-.meter i { width: 34px; height: 15px; border: 1.5px solid #fff; border-radius: 3px; padding: 2px; background: linear-gradient(var(--lime) 0 0) 2px 50% / calc((100% - 4px) * var(--p) / 100) calc(100% - 4px) no-repeat; animation: fill 28s linear var(--d) infinite both; }
-.meter b { min-width: 2.7em; font-weight: 600; counter-reset: p var(--p); animation: fill 28s linear var(--d) infinite both; } .meter b::after { content: counter(p) "%"; }
+.cable path { fill: none; stroke: var(--lime); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; filter: drop-shadow(0 0 5px var(--lime)); animation: plug 36s var(--d) infinite both; }
+.cable circle { fill: var(--lime); animation: show 36s var(--d) infinite both; }
+.meter { position: absolute; left: 34%; bottom: 60%; display: flex; align-items: center; gap: 8px; padding: 5px 11px 5px 7px; background: #0b0b10; border: 1.5px solid var(--lime); border-radius: 6px; font-size: .9375rem; line-height: 1.3; animation: show 36s var(--d) infinite both; }
+.meter i { width: 34px; height: 15px; border: 1.5px solid #fff; border-radius: 3px; padding: 2px; background: linear-gradient(var(--lime) 0 0) 2px 50% / calc((100% - 4px) * var(--p) / 100) calc(100% - 4px) no-repeat; animation: fill 36s linear var(--d) infinite both; }
+.meter b { min-width: 2.7em; font-weight: 600; counter-reset: p var(--p); animation: fill 36s linear var(--d) infinite both; } .meter b::after { content: counter(p) "%"; }
 @property --p { syntax: "<integer>"; inherits: false; initial-value: 100; }
 .paused :is(.car, .nod, .spin, .cable path, .cable circle, .meter, .meter i, .meter b) { animation-play-state: paused; }
 /* One easing for arriving and leaving keeps a constant gap between waves. */
-@keyframes drive { 0% { transform: translateX(-112vw); animation-timing-function: cubic-bezier(.5, .1, .3, 1); } 10%, 25% { transform: none; animation-timing-function: cubic-bezier(.5, .1, .3, 1); } 35%, 100% { transform: translateX(112vw); } }
-@keyframes spin { 0% { transform: none; animation-timing-function: cubic-bezier(.5, .1, .3, 1); } 10%, 25% { transform: rotate(3600deg); animation-timing-function: cubic-bezier(.5, .1, .3, 1); } 35%, 100% { transform: rotate(7200deg); } }
-@keyframes nod { 0%, 6% { transform: none; } 9.3% { transform: rotate(1.1deg); } 10.6%, 25% { transform: none; } 27% { transform: rotate(-1deg); } 31%, 100% { transform: none; } }
-@keyframes plug { 0%, 10.5% { stroke-dashoffset: 1; opacity: 0; } 10.6% { opacity: 1; } 12.5%, 23.5% { stroke-dashoffset: 0; opacity: 1; } 24.7% { stroke-dashoffset: 1; opacity: 1; } 24.8%, 100% { stroke-dashoffset: 1; opacity: 0; } }
-@keyframes show { 0%, 11.8% { opacity: 0; } 12.5%, 23.5% { opacity: 1; } 24.4%, 100% { opacity: 0; } }
-@keyframes fill { 0%, 12.5% { --p: var(--from); } 22.5%, 100% { --p: 100; } }
+@keyframes drive { 0% { transform: translateX(-112vw); animation-timing-function: cubic-bezier(.5, .1, .3, 1); } 10%, 21% { transform: none; animation-timing-function: cubic-bezier(.5, .1, .3, 1); } 31%, 100% { transform: translateX(112vw); } }
+@keyframes spin { 0% { transform: none; animation-timing-function: cubic-bezier(.5, .1, .3, 1); } 10%, 21% { transform: rotate(3600deg); animation-timing-function: cubic-bezier(.5, .1, .3, 1); } 31%, 100% { transform: rotate(7200deg); } }
+@keyframes nod { 0%, 6% { transform: none; } 9.3% { transform: rotate(1.1deg); } 10.6%, 21% { transform: none; } 23% { transform: rotate(-1deg); } 27%, 100% { transform: none; } }
+@keyframes plug { 0%, 10.5% { stroke-dashoffset: 1; opacity: 0; } 10.6% { opacity: 1; } 12.3%, 19.5% { stroke-dashoffset: 0; opacity: 1; } 20.7% { stroke-dashoffset: 1; opacity: 1; } 20.8%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes show { 0%, 11.6% { opacity: 0; } 12.3%, 19.5% { opacity: 1; } 20.4%, 100% { opacity: 0; } }
+@keyframes fill { 0%, 12.3% { --p: var(--from); } 18.8%, 100% { --p: 100; } }
 
 /* sections */
 .section { padding-block: clamp(64px, 8vw, 112px); }
@@ -321,8 +317,8 @@ thead th { color: var(--muted); font-size: .9375rem; border-color: var(--ink); }
   .footer { padding-bottom: 150px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; } *:not(.go *), *::before, *::after { animation: none !important; transition: none !important; }
-  .slashes i { background: var(--lime); } .lane:not(.go) .wave:not(:last-child) { display: none; }
+  html { scroll-behavior: auto; } *:not(.lane *):not(.stage *), *::before, *::after { animation: none !important; transition: none !important; }
+  .slashes i { background: var(--lime); }
 }
 tbody th small { display: block; color: var(--muted); font-weight: 400; font-size: .9375rem; }
 

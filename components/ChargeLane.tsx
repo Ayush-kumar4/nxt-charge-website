@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { PlayButton } from "./PlayButton";
 import { Vehicle, port, type Kind } from "./Vehicles";
 
 /** Bays from left to right. Small screens show fewer (see CSS). */
@@ -18,30 +17,25 @@ const waves: [Kind, string][][] = [
   [["suv", "#8b5cff"], ["sedan", "#f4f4f8"], ["suv", "#c0f900"]],
   [["scooter", "#f4f4f8"], ["suv", "#ff8a1f"], ["sedan", "#29c5c9"]],
 ];
-const WAVE = 7; // seconds between waves; the CSS loop is waves.length * WAVE = 28s
+const WAVE = 9; // seconds between waves; the CSS loop is waves.length * WAVE = 36s
+const APART = 0.7; // seconds between vehicles, so they arrive and leave one by one
 
 export function ChargeLane() {
   const root = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(true);
-  const [playing, setPlaying] = useState(true);
-  // Devices set to reduce motion start on a still scene, and the Play button brings it to life.
-  const [asked, setAsked] = useState(false);
 
   useEffect(() => {
     if (!root.current) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
     io.observe(root.current);
     return () => io.disconnect();
   }, []);
 
   return (
-    <section ref={root} className={`lane${asked ? " go" : ""}${playing && visible ? "" : " paused"}`} aria-label="Vehicles charging at an NXT CHARGE station">
+    <section ref={root} className={visible ? "lane" : "lane paused"} aria-label="Vehicles charging at an NXT CHARGE station">
       <div className="wrap lane-head">
         <h2>Drive in, charge, <em className="script">drive out</em></h2>
       </div>
-      <div className="on-scene">
-      <PlayButton playing={playing} what="vehicle" onClick={() => { setAsked(true); setPlaying(!playing); }} />
       <div className="lane-scene" aria-hidden="true">
         <svg width="0" height="0" style={{ position: "absolute" }}>
           <linearGradient id="beam"><stop stopColor="#fff" stopOpacity=".42" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
@@ -60,7 +54,7 @@ export function ChargeLane() {
           <div className="lane-row wave" key={g}>
             {wave.map(([kind, color], i) => {
               const [px, py] = port[kind];
-              const delay = `${(g - waves.length) * WAVE + (wave.length - 1 - i) * 0.08}s`;
+              const delay = `${(g - waves.length) * WAVE + (wave.length - 1 - i) * APART}s`;
               return (
                 <div className="bay" key={i}><div className="spot" style={{ "--d": delay, "--from": [14, 38, 26][(i + g) % 3] } as React.CSSProperties}>
                   <div className="car">
@@ -76,7 +70,6 @@ export function ChargeLane() {
             })}
           </div>
         ))}
-      </div>
       </div>
     </section>
   );
