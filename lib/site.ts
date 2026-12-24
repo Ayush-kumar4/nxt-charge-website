@@ -18,6 +18,6 @@ export const nav = [
 ];
 
 export const effects = {
-  /** Big lettering that swells gently near the mouse. Set to false to keep it still. */
-  livingLetters: true,
+  /** The mirrored glass behind the pages that wobbles under the mouse. Set to false for plain colours. */
+  glassBackground: true,
 };

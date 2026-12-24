@@ -3,8 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs, ProductCard } from "@/components/parts";
-import { LiveType } from "@/components/LiveType";
-import { share } from "@/lib/power";
 import { productBySlug, products } from "@/lib/products";
 import { site } from "@/lib/site";
 
@@ -30,17 +28,15 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <section className="product">
-        <div className="wrap product-top">
-          <Crumbs here={p.name} parent={{ href: "/products", label: "Chargers" }} />
-          <h1 style={{ "--n": p.name.length } as React.CSSProperties}><LiveType key={p.slug} words={p.name.split(" ")} from={share(p.kw)} /> <small>{p.variant}</small></h1>
-        </div>
         <div className="wrap product-in">
           <div className="product-img"><Image src={p.image} alt={`${p.name} ${p.variant}`} width={p.size[0]} height={p.size[1]} priority /></div>
           <div>
+            <Crumbs here={p.name} parent={{ href: "/products", label: "Chargers" }} />
+            <h1><span className="model">{p.name}</span><small>{p.variant}</small></h1>
             <p>{p.summary}</p>
             <dl className="highlights">{p.highlights.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="btns">
-              <Link href={`/contact?product=${p.slug}`} className="btn btn-dark">Ask about this charger</Link>
+              <Link href={`/contact?product=${p.slug}`} className="btn btn-lime">Ask about this charger</Link>
               <a href={site.catalogue} download className="btn btn-line">Catalogue (PDF, 6 MB)</a>
             </div>
           </div>

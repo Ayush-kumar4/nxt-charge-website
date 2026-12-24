@@ -3,32 +3,28 @@ import Link from "next/link";
 import { Finder } from "@/components/Finder";
 import { ChargeLane } from "@/components/ChargeLane";
 import { Showroom } from "@/components/Showroom";
-import { LiveType } from "@/components/LiveType";
-import { Cta } from "@/components/parts";
-import { power } from "@/lib/power";
+import { Cta, Slashes } from "@/components/parts";
 import { byPower } from "@/lib/products";
 
 export default function Home() {
   return (
     <>
       <section className="hero" id="guide-hero">
-        <div className="wrap">
-          <h1>
-            <span className="hero-line">EV <em className="script">charging</em> from</span>{" "}
-            <LiveType words={["3.3", "to", "480", "kW"]} from={0} to={1} />
-          </h1>
-          <div className="hero-in">
-            <div className="hero-copy">
-              <p>Portable units, AC and DC fast chargers, and complete charging hubs. All built for businesses that sell charging or run their own.</p>
-              <div className="btns">
-                <Link href="/products" className="btn btn-dark">See the chargers</Link>
-                <Link href="/contact" className="btn btn-line">Get a quote</Link>
-              </div>
+        <div className="wrap hero-in">
+          <div className="hero-copy">
+            <h1>EV <em className="script">charging</em> from 3.3 to 480&nbsp;kW</h1>
+            <p>Portable units, AC and DC fast chargers, and complete charging hubs. All built for businesses that sell charging or run their own.</p>
+            <div className="btns">
+              <Link href="/products" className="btn btn-lime">See the chargers</Link>
+              <Link href="/contact" className="btn btn-line">Get a quote</Link>
             </div>
-            <div className="guide">
-              <Image src="/images/guide.webp" alt="NXT Guide, the NXT CHARGE AI avatar, beside a charger" width={1024} height={1536} priority sizes="(max-width: 900px) 100vw, 480px" />
-              <Finder />
+            <Slashes />
+          </div>
+          <div className="guide">
+            <div className="guide-frame">
+              <Image src="/images/guide.webp" alt="NXT Guide, the NXT CHARGE AI avatar, beside a charger" width={1024} height={1536} priority sizes="(max-width: 900px) 100vw, 520px" />
             </div>
+            <Finder />
           </div>
         </div>
       </section>
@@ -38,17 +34,17 @@ export default function Home() {
 
       <section className="section wrap">
         <div className="section-head">
-          <h2>The stronger the charger, the <em className="script">wider</em> its name</h2>
-          <p>Eight chargers, set in order of maximum output. The range runs from a unit you can carry to one that feeds four vehicles.</p>
+          <h2>Eight chargers on <em className="script">one scale</em></h2>
+          <p>Bar length shows maximum output. The range runs from a unit you can carry to one that feeds four vehicles.</p>
         </div>
-        <ol className="index">
+        <ol className="ladder">
           {byPower.map((p) => (
             <li key={p.slug}>
-              <Link href={`/products/${p.slug}`} style={power(p.kw)}>
-                <b className="power">{p.name}</b>
-                <small>{p.variant}</small>
-                <Image src={p.image} alt="" width={p.size[0]} height={p.size[1]} />
-                <span className="index-kw">{p.kw} kW</span>
+              <Link href={`/products/${p.slug}`}>
+                <span className="ladder-img"><Image src={p.image} alt="" width={p.size[0]} height={p.size[1]} /></span>
+                <span className="ladder-name"><b className="model">{p.name}</b><small>{p.variant}</small></span>
+                <span className="ladder-track"><i style={{ width: `${(p.kw / 480) * 100}%` }} /></span>
+                <span className="ladder-kw">{p.kw} kW</span>
               </Link>
             </li>
           ))}

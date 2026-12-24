@@ -20,7 +20,7 @@ export function Header() {
   return (
     <header className="header">
       <div className="wrap header-in">
-        <Link href="/" aria-label="NXT CHARGE home"><Logo /></Link>
+        <Link href="/" aria-label="NXT CHARGE home"><Logo onDark /></Link>
         {path !== "/" && <Link href="/" className="home-btn" aria-label="Home"><HomeIcon /></Link>}
         <button className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}

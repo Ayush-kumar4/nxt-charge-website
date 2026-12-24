@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { power } from "@/lib/power";
 import { byPower as items } from "@/lib/products";
 
 const N = items.length;
@@ -160,11 +159,11 @@ export function Showroom() {
 
         <div className="show-info">
           <div className="show-text" key={p.slug} aria-live={playing ? "off" : "polite"}>
-            <h3><span className="power" style={power(p.kw)}>{p.name}</span><small>{p.variant}</small></h3>
+            <h3><span className="model">{p.name}</span><small>{p.variant}</small></h3>
             <p>{p.summary}</p>
           </div>
           <div className="show-power">
-            <span><b className="power" style={power(p.kw)}>{p.kw}</b> kW</span>
+            <span><b>{p.kw}</b> kW</span>
             <span className="gauge" aria-hidden="true"><i style={{ width: `${(p.kw / 480) * 100}%` }} /></span>
           </div>
           <Link href={`/products/${p.slug}`} className="btn btn-lime">View this charger</Link>
