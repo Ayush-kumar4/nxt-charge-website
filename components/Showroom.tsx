@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { byPower as items } from "@/lib/products";
+import { PlayButton } from "./PlayButton";
 
 const N = items.length;
 const STEP = 360 / N;
@@ -149,6 +150,8 @@ export function Showroom() {
       <div className="wrap showroom-in">
         <h2>Swipe through <em className="script">the range</em></h2>
 
+        <div className="on-scene">
+        <PlayButton playing={playing} what="charger" onClick={() => setPlaying(!playing)} />
         <div
           ref={stage} className="stage" aria-hidden="true"
           onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
@@ -168,6 +171,8 @@ export function Showroom() {
               </div>
             </div>
           ))}
+        </div>
+
         </div>
 
         <div className="show-info">
@@ -190,7 +195,6 @@ export function Showroom() {
             ))}
           </div>
           <button className="arrow" onClick={() => choose(1)} aria-label="Next charger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
-          <button className="play" onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
         </div>
       </div>
     </section>

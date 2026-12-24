@@ -114,13 +114,15 @@ h1 .script { display: inline-block; padding-right: .06em; animation: write 1s .2
 .arrow svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; }
 .ticks { display: flex; } .ticks button { display: grid; place-items: center; width: 36px; height: 48px; padding: 0; }
 .ticks i { width: 22px; height: 10px; background: #ffffff4d; transform: skewX(-40deg); transition: background .2s; } .ticks button:hover i { background: #fff; } .ticks [aria-current] i { background: var(--lime); }
-.play { min-width: 74px; min-height: 48px; text-decoration: underline; text-underline-offset: 5px; }
+.on-scene { position: relative; min-width: 0; }
+.play { position: absolute; top: 0; left: 0; z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid #ffffff47; border-radius: 50%; background: #0b0b10b3; color: #fff; transition: border-color .15s, color .15s; }
+.play:hover { border-color: var(--lime); color: var(--lime); } .play svg { width: 20px; fill: currentColor; }
+.lane .play { top: 28px; left: max(18px, 50vw - 620px); } .lane :focus-visible { outline-color: var(--lime); }
 .showroom :focus-visible { outline-color: var(--lime); }
 
 /* charging lane */
 .lane { --car: clamp(210px, 21vw, 320px); background: linear-gradient(var(--ink), #1a0f33 46%, #25124d 74%, var(--ink) 74%); color: #fff; overflow: hidden; }
 .lane-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.lane .play { background: none; border: 0; color: #fff; }
 .lane-scene { position: relative; height: calc(var(--car) * 1.08); margin-top: 28px; }
 .lane-row { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); padding-inline: 2vw; }
 .bay { display: grid; justify-items: center; align-items: end; }
@@ -280,7 +282,7 @@ thead th { color: var(--muted); font-size: .9375rem; border-color: var(--ink); }
 @media (max-width: 900px) { .show-info { grid-template-columns: 1fr; gap: 20px; min-height: 0; } .show-info .btn { justify-self: start; } .show-text { min-height: 124px; } }
 @media (max-width: 600px) {
   .lane { --car: 66vw; } .lane-row { grid-template-columns: 1fr; } .bay:nth-child(2) { display: none; } .bay:first-child { display: grid; }
-  .show-nav { gap: 4px; flex-wrap: wrap; } .ticks { flex: 1; justify-content: space-between; max-width: 260px; } .ticks button { width: 26px; } .ticks i { width: 14px; } .play { flex-basis: 100%; } .show-info .btn { justify-self: stretch; } .show-text { min-height: 160px; } .stage { --r: min(45vw, 230px); --h: clamp(170px, 51vw, 270px); --w: min(38vw, 210px); --deep: 3px; --sway: 7deg; --base: calc(20px + var(--r) * .24); }
+  .show-nav { gap: 4px; flex-wrap: wrap; } .ticks { flex: 1; justify-content: space-between; max-width: 260px; } .ticks button { width: 26px; } .ticks i { width: 14px; } .show-info .btn { justify-self: stretch; } .show-text { min-height: 160px; } .stage { --r: min(45vw, 230px); --h: clamp(170px, 51vw, 270px); --w: min(38vw, 210px); --deep: 3px; --sway: 7deg; --base: calc(20px + var(--r) * .24); }
   .pagehead.has-img::before { background: linear-gradient(#0b0b1040, #0b0b10d9 48%, #0b0b10); }
   .wrap { width: calc(100% - 36px); }
   .grid, .grid.three, .features, .form { grid-template-columns: minmax(0, 1fr); }
